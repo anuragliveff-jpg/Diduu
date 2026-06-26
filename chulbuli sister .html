@@ -1,0 +1,221 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Chulbuli Didi ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #ff6b81;
+            --gradient: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 35px 25px;
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hidden { display: none !important; }
+
+        h1 { font-size: 2.2rem; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        h2 { color: #ffe066; font-size: 1.6rem; margin-top: 0; }
+        p { font-size: 1.05rem; line-height: 1.6; color: #f1f2f6; }
+
+        .date-select {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 2px solid #fff;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-weight: bold;
+            outline: none;
+            width: 65%;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .date-select option { color: #333; }
+
+        .btn {
+            padding: 13px 28px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { background: var(--secondary); transform: translateY(-3px) scale(1.03); }
+        .btn:active { transform: translateY(1px); }
+
+        .cake-container {
+            font-size: 75px;
+            margin: 20px 0;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        .photo-frame {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 4px solid #ffe066;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #error-msg { color: #ff4757; font-weight: bold; background: rgba(255,255,255,0.9); padding: 8px; border-radius: 8px; margin-top: 10px; font-size: 14px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .celebration-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: BIRTHDAY DATE LOCK -->
+    <div id="stage1" class="card">
+        <div style="font-size: 50px; margin-bottom: 10px;">🔐</div>
+        <h1>Hey Chulbuli Didi!</h1>
+        <p>Aapki birthday website lock hai! Poora surprise dekhne ke liye apna sahi <b>Birth Date</b> select kariye: 👀</p>
+        
+        <select id="dateInput" class="date-select">
+            <option value="" disabled selected>Tareekh chune...</option>
+            <script>
+                for(let i=1; i<=31; i++) {
+                    document.write(`<option value="${i}">${i}</option>`);
+                }
+            </script>
+        </select>
+        <br>
+        <button class="btn" onclick="checkDate()">Unlock Surprise 🔓</button>
+        <div id="error-msg" class="hidden"></div>
+    </div>
+
+    <!-- STAGE 2: MAIN CELEBRATION & CAKE -->
+    <div id="stage2" class="card hidden">
+        <div class="cake-container">🎂</div>
+        <h1>🎉 Happy Birthday</h1>
+        <h2>❤️ Chulbuli Didi ❤️</h2>
+        <p>Wishing you endless happiness, success, good health, and beautiful memories. Keep smiling always! ✨</p>
+        
+        <button class="btn" onclick="revealSurprise()">🎁 Open Final Surprise</button>
+    </div>
+
+    <!-- STAGE 3: THE FINAL GRAND SURPRISE -->
+    <div id="stage3" class="card hidden">
+        <!-- Photo link updated directly here -->
+        <div class="photo-frame">
+            <img src="https://images2.imgbox.com/39/3c/6qscMymY_o.jpg" alt="Chulbuli Didi ❤️">
+        </div>
+
+        <h1>👑 Best Didi Ever!</h1>
+        <p style="font-style: italic; font-size: 1.1rem; color: #ffe066;">"Aap sach me bohot amazing ho. May all your dreams come true and may your life be filled with pure laughter!" ❤️</p>
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.3); margin: 20px 0;">
+        <p style="font-size: 0.95rem;">✨ <b>Chota sa gift:</b> Yeh website hamesha aapke paas rahegi jab bhi aap bor ho ise khol kar dekh lena! Happy Birthday again! 🥳🎉</p>
+        
+        <button class="btn" style="background:#2ed573;" onclick="location.reload()">Restart 🔄</button>
+    </div>
+
+    <script>
+        function checkDate() {
+            const selectedDate = document.getElementById("dateInput").value;
+            const errorBox = document.getElementById("error-msg");
+
+            if(selectedDate === "28") {
+                document.getElementById("stage1").classList.add("hidden");
+                document.getElementById("stage2").classList.remove("hidden");
+                startCelebration();
+            } else if(!selectedDate) {
+                errorBox.innerText = "Pehle koi date toh select karo didi! 😂";
+                errorBox.classList.remove("hidden");
+            } else {
+                errorBox.innerText = "Arey nahi! Galat date hai, lagta hai aap apna birthday bhool gayi! 😜";
+                errorBox.classList.remove("hidden");
+            }
+        }
+
+        function revealSurprise() {
+            document.getElementById("stage2").classList.add("hidden");
+            document.getElementById("stage3").classList.remove("hidden");
+            
+            if (document.body.animate) {
+                document.body.animate([
+                    { filter: "brightness(1)" },
+                    { filter: "brightness(1.4)" },
+                    { filter: "brightness(1)" }
+                ], { duration: 700 });
+            }
+        }
+
+        function startCelebration() {
+            const items = ['🎈', '❤️', '🎉', '✨', '💖'];
+            setInterval(() => {
+                const element = document.createElement('div');
+                element.classList.add('celebration-item');
+                element.innerText = items[Math.floor(Math.random() * items.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                element.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(element);
+
+                setTimeout(() => {
+                    element.remove();
+                }, 6000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
